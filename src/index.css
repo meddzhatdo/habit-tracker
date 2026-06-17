@@ -37,6 +37,16 @@ body {
   }
 }
 
+/* Check button ripple */
+@keyframes ripple-out {
+  from { transform: scale(1);   opacity: 0.45; }
+  to   { transform: scale(2.8); opacity: 0;    }
+}
+
+.animate-ripple {
+  animation: ripple-out 0.5s ease-out forwards;
+}
+
 /* Card appear on mount */
 @keyframes slide-up {
   from {
@@ -76,4 +86,23 @@ body {
 
 .animate-card-pulse {
   animation: card-pulse 0.7s ease-out forwards;
+}
+
+/* Modal */
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 0.15s ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
