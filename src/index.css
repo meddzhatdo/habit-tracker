@@ -88,6 +88,25 @@ body {
   animation: card-pulse 0.7s ease-out forwards;
 }
 
+/* View transitions — Today (left tab) enters from left, Week (right tab) enters from right */
+@keyframes view-from-right {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes view-from-left {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+.animate-view-from-right {
+  animation: view-from-right 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-view-from-left {
+  animation: view-from-left 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Modal */
 @keyframes backdrop-in {
   from { opacity: 0; }
