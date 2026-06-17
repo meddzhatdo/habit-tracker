@@ -12,6 +12,7 @@ function App() {
   const t = today();
   const completedToday = habits.filter((h) => h.completions.includes(t)).length;
   const total = habits.length;
+  const allDone = total > 0 && completedToday === total;
 
   const dateLabel = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -20,23 +21,38 @@ function App() {
   });
 
   return (
-    <div className="min-h-svh bg-[#0f0f13] text-white">
-      <div className="max-w-lg mx-auto px-4 py-8">
+    <div className="min-h-svh bg-[#0f0f13] text-white relative overflow-hidden">
+      {/* Ambient top glow */}
+      <div
+        className="absolute inset-x-0 top-0 h-96 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 50% -20%, rgba(139,92,246,0.14) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="relative max-w-lg mx-auto px-5 py-10">
         {/* Header */}
-        <div className="mb-8">
-          <p className="text-sm text-white/30 font-medium mb-1">{dateLabel}</p>
-          <h1 className="text-3xl font-bold tracking-tight text-white">
+        <div className="mb-10">
+          <p className="text-sm text-white/30 font-medium mb-1.5 tracking-wide">{dateLabel}</p>
+          <h1 className="text-[2rem] font-bold tracking-tight text-white leading-none">
             {total === 0
               ? 'Your Habits'
-              : completedToday === total
+              : allDone
               ? 'All done! 🎉'
               : `${completedToday} of ${total} done`}
           </h1>
           {total > 0 && (
-            <div className="mt-3 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+            <div className="mt-4 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
               <div
-                className="h-full bg-violet-500 rounded-full transition-all duration-500 ease-out shadow-[0_0_8px_rgba(139,92,246,0.6)]"
-                style={{ width: `${total ? (completedToday / total) * 100 : 0}%` }}
+                className="h-full rounded-full transition-all duration-500 ease-out"
+                style={{
+                  width: `${(completedToday / total) * 100}%`,
+                  background: allDone
+                    ? 'linear-gradient(90deg, #7c3aed, #c026d3)'
+                    : 'linear-gradient(90deg, #7c3aed, #a855f7)',
+                  boxShadow: '0 0 12px rgba(139,92,246,0.6)',
+                }}
               />
             </div>
           )}
@@ -44,17 +60,18 @@ function App() {
 
         {/* Habit list */}
         {habits.length === 0 ? (
-          <div className="text-center py-16">
+          <div className="text-center py-20">
             <div className="text-5xl mb-4">🌱</div>
             <p className="text-white/40 text-sm font-medium">No habits yet.</p>
-            <p className="text-white/25 text-sm mt-1">Add your first one below.</p>
+            <p className="text-white/20 text-sm mt-1">Add your first one below.</p>
           </div>
         ) : (
           <div className="space-y-3">
-            {habits.map((habit) => (
+            {habits.map((habit, i) => (
               <HabitCard
                 key={habit.id}
                 habit={habit}
+                index={i}
                 onToggle={toggleToday}
                 onDelete={deleteHabit}
               />
@@ -65,14 +82,21 @@ function App() {
         {/* Add button */}
         <button
           onClick={() => setShowModal(true)}
-          className={[
-            'mt-6 w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl',
-            'border border-dashed border-white/[0.12] text-white/40 text-sm font-medium',
-            'hover:border-violet-500/40 hover:text-violet-400 hover:bg-violet-500/5',
-            'transition-all duration-200 active:scale-[0.98]',
-          ].join(' ')}
+          className="mt-6 w-full flex items-center justify-center gap-2.5 py-4 rounded-2xl font-semibold text-sm text-white transition-all duration-200 active:scale-[0.97]"
+          style={{
+            background: 'linear-gradient(135deg, #6d28d9, #9333ea)',
+            boxShadow: '0 0 24px rgba(109,40,217,0.35), inset 0 1px 0 rgba(255,255,255,0.1)',
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.boxShadow =
+              '0 0 36px rgba(109,40,217,0.5), inset 0 1px 0 rgba(255,255,255,0.15)';
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.boxShadow =
+              '0 0 24px rgba(109,40,217,0.35), inset 0 1px 0 rgba(255,255,255,0.1)';
+          }}
         >
-          <Plus size={16} />
+          <Plus size={17} strokeWidth={2.5} />
           Add habit
         </button>
       </div>
