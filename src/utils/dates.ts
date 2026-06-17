@@ -40,3 +40,23 @@ export function getDayLabel(dateStr: string): string {
   const d = new Date(dateStr + 'T00:00:00');
   return d.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 1);
 }
+
+export function formatWeekRange(): string {
+  const days = getCurrentWeekDays();
+  const fmt = (s: string) => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return `${fmt(days[0])} – ${fmt(days[6])}`;
+}
+
+// Mon–Sun of the current ISO week as YYYY-MM-DD strings
+export function getCurrentWeekDays(): string[] {
+  const d = new Date();
+  const day = d.getDay(); // 0 = Sun
+  const monday = new Date(d);
+  monday.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+  monday.setHours(0, 0, 0, 0);
+  return Array.from({ length: 7 }, (_, i) => {
+    const dd = new Date(monday);
+    dd.setDate(monday.getDate() + i);
+    return formatDate(dd);
+  });
+}
